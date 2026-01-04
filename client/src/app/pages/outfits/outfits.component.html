@@ -1,0 +1,49 @@
+<div class="outfits-container">
+  <div class="outfits-header">
+    <h1>Browse Our Collection</h1>
+    <p>Find the perfect outfit for your special occasion</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading outfits...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadOutfits()">Try Again</button>
+  </div>
+
+  <!-- Outfits Grid -->
+  <div *ngIf="!isLoading && !error" class="outfits-grid">
+    <!-- If no outfits -->
+    <div *ngIf="outfits.length === 0" class="no-outfits">
+      <p>No outfits available at the moment. Check back later!</p>
+    </div>
+
+    <!-- Outfit Cards -->
+    <!-- TODO: Add routerLink when outfit details page is created -->
+    <div *ngFor="let outfit of outfits" class="outfit-card">
+      <div class="outfit-image">
+        <img [src]="outfit.image" [alt]="outfit.name" 
+             onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
+        <!-- Availability Badge -->
+        <span class="availability-badge" [class.available]="outfit.isAvailable" 
+              [class.unavailable]="!outfit.isAvailable">
+          {{ outfit.isAvailable ? 'Available' : 'Unavailable' }}
+        </span>
+      </div>
+      
+      <div class="outfit-info">
+        <h3>{{ outfit.name }}</h3>
+        <p class="outfit-description">{{ outfit.description }}</p>
+        <div class="outfit-details">
+          <span class="size">Size: {{ outfit.size }}</span>
+          <span class="price">₹{{ outfit.pricePerDay }}/day</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
