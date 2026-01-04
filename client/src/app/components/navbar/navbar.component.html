@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo/Brand -->
+    <a routerLink="/" class="navbar-brand">
+      <h1>GoodLookIndia</h1>
+    </a>
+
+    <!-- Navigation Links -->
+    <div class="navbar-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Home
+      </a>
+      <a routerLink="/outfits" routerLinkActive="active">
+        Browse Outfits
+      </a>
+    </div>
+
+    <!-- User Menu -->
+    <div class="navbar-user">
+      <!-- If user is logged in -->
+      <ng-container *ngIf="isLoggedIn">
+        <span class="user-name">
+          {{ (authService.currentUser | async)?.name }}
+        </span>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </ng-container>
+
+      <!-- If user is logged out -->
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/login" class="btn-login">Login</a>
+        <a routerLink="/register" class="btn-register">Register</a>
+      </ng-container>
+    </div>
+  </div>
+</nav>
+
