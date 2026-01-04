@@ -31,7 +31,7 @@ app.use('/api/orders', ordersRoutes);
 const paymentsRoutes = require('./models/routes/payments');
 app.use('/api/payments', paymentsRoutes);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
