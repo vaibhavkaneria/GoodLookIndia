@@ -57,7 +57,10 @@ export class RegisterComponent implements OnInit {
     const { confirmPassword, ...registrationData } = this.registerForm.value;
 
     this.authService.register(registrationData).subscribe({
-      next: () => this.router.navigate(['/']), // On success, go to homepage
+      next: () => {
+        this.isLoading = false;
+        this.router.navigate(['/']);
+      },
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = err.error?.message || 'Registration failed. Please try again.';

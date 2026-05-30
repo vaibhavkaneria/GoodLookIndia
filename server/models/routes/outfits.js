@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const Outfit = require('../Outfit');
+const authMiddleware = require('../middleware/authMiddleware');
+const adminMiddleware = require('../middleware/adminMiddleware');
 
 // Get all outfits
 router.get("/", async (req, res) => {
@@ -12,8 +14,8 @@ router.get("/", async (req, res) => {
     }
 });
 
-// Add a new outfit
-router.post("/", async (req, res) => {
+// Add a new outfit (admin only)
+router.post("/", authMiddleware, adminMiddleware, async (req, res) => {
     try {
         const outfit = new Outfit(req.body);
         await outfit.save();

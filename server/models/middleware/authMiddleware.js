@@ -1,7 +1,14 @@
 const jwt = require('jsonwebtoken');
 
+function getJwtSecret() {
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+        throw new Error('JWT_SECRET environment variable is required');
+    }
+    return secret;
+}
+
 function authMiddleware(req, res, next) {
-    // Get token from the Authorization header
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
         return res.status(401).json({ message: 'No token provided, authorization denied' });
@@ -10,11 +17,14 @@ function authMiddleware(req, res, next) {
     const token = authHeader.split(' ')[1];
 
     try {
-        // Verify token
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'yoursecretkey');
-        req.user = decoded; // Attach user info to request
+        const decoded = jwt.verify(token, getJwtSecret());
+        req.user = decoded;
         next();
     } catch (err) {
+        if (err.message === 'JWT_SECRET environment variable is required') {
+            console.error(err.message);
+            return res.status(500).json({ message: 'Server configuration error' });
+        }
         res.status(401).json({ message: 'Token is not valid' });
     }
 }

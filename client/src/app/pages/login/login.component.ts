@@ -39,7 +39,10 @@ export class LoginComponent implements OnInit {
     this.errorMessage = null;
 
     this.authService.login(this.loginForm.value).subscribe({
-      next: () => this.router.navigate(['/']), // On success, go to homepage
+      next: () => {
+        this.isLoading = false;
+        this.router.navigate(['/']);
+      },
       error: (err) => {
         this.isLoading = false;
         this.errorMessage = err.error?.message || 'Login failed. Please check your credentials.';
